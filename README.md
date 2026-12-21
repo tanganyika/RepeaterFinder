@@ -4,6 +4,12 @@ An Android app that lists the UK amateur repeaters you are most likely to hear a
 where you are. It uses the same prediction as [Coverant](https://github.com/tanganyika/coverant):
 the Longley-Rice terrain model, over the real ground between you and each repeater.
 
+## Installing
+
+Download the APK from the [latest release](https://github.com/tanganyika/RepeaterFinder/releases/latest)
+on your phone and open it. Android asks you to allow installs from your browser the first time.
+It needs Android 8.0 or later.
+
 ## Using it
 
 1. Allow location, or tap **Change** and type a locator, grid reference or `lat, lon`.
@@ -58,7 +64,11 @@ export JAVA_HOME=~/Android/jdk17 ANDROID_HOME=~/Android/Sdk
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-The release build is signed with this machine's debug key, so updates must be built on the same machine.
+The release build is signed with the key named in `~/.config/repeaterfinder/signing.properties`
+(or the file `REPEATERFINDER_SIGNING` names), which holds `storeFile`, `storePassword` and
+`keyAlias`. Without that file it uses the SDK's debug key. Android only installs an update over an
+app signed with the same key, so a build of your own can't replace a published release, or the
+other way round, without uninstalling first.
 
 ## Licence
 

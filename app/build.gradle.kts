@@ -1,7 +1,15 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// The release key lives outside the project; see "Building" in README.md.
+val signing = Properties().apply {
+    val f = file(System.getenv("REPEATERFINDER_SIGNING") ?: "${System.getProperty("user.home")}/.config/repeaterfinder/signing.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -16,12 +24,21 @@ android {
         versionName = "1.0"
     }
 
+    signingConfigs {
+        if (!signing.isEmpty) create("release") {
+            storeFile = file(signing.getProperty("storeFile"))
+            storePassword = signing.getProperty("storePassword")
+            keyAlias = signing.getProperty("keyAlias")
+            keyPassword = signing.getProperty("storePassword")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Personal sideloaded app: this machine's debug key keeps updates installable.
-            signingConfig = signingConfigs.getByName("debug")
+            // without the release key, the debug one: it installs, but not over a published release
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {
