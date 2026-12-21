@@ -1,0 +1,4 @@
+<resources>
+    <color name="icon_background">#134E4A</color>
+    <style name="Theme.RepeaterFinder" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
